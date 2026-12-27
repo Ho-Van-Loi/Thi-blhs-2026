@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hội thi học tốt trực tuyến “Tìm hiểu điểm mới của Bộ Luật Hình sự năm 2026”</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0b2545',
+            navyDark: '#06162b',
+            crimson: '#b91c1c',
+            gold: '#d4af37',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .hero-pattern {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.22), transparent 36%),
+        radial-gradient(circle at 12% 90%, rgba(185, 28, 28, 0.28), transparent 42%),
+        linear-gradient(135deg, #06162b 0%, #0b2545 55%, #133863 100%);
+    }
+    .gold-border-bottom {
+      border-bottom: 3px solid #d4af37;
+    }
+    .nav-pill-active {
+      background-color: #0b2545 !important;
+      color: #ffffff !important;
+      border-color: #d4af37 !important;
+      box-shadow: 0 2px 6px rgba(11, 37, 69, 0.25);
+    }
+    .nav-pill-answered {
+      background-color: #dbeafe;
+      color: #0b2545;
+      border-color: #3b82f6;
+    }
+    .nav-pill-flagged {
+      box-shadow: inset 0 -3px 0 #d4af37;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- PHẦN ĐẦU TRANG LUÔN HIỂN THỊ RÕ -->
+  <header class="hero-pattern text-white gold-border-bottom sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Huy hiệu / Biểu trưng SVG phong cách CAND -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-navyDark/90 border-2 border-gold flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm0 4.2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 14.4l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5L12 6.2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-gold">
+              <span>HỌC VIỆN CẢNH SÁT NHÂN DÂN</span>
+              <span class="text-white/50">•</span>
+              <span>KHOA CẢNH SÁT HÌNH SỰ</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-snug mt-0.5">
+              Hội thi học tốt trực tuyến “Tìm hiểu điểm mới của Bộ Luật Hình sự năm 2026”
+            </h1>
+          </div>
+        </div>
+
+        <!-- Thanh điều hướng & Đồng hồ -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div id="timerBox" class="hidden items-center gap-2 bg-navyDark/90 border border-gold/70 text-gold px-3 py-1.5 rounded-lg text-sm font-bold">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="timerDisplay">45:00</span>
+          </div>
+
+          <button type="button" onclick="showView('login')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/20 transition">
+            Trang thi
+          </button>
+
+          <button type="button" onclick="showView('dashboard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-gold text-navyDark hover:bg-amber-300 transition flex items-center gap-1.5 shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 10h18M3 14h18M10 3v18M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z"></path>
+            </svg>
+            <span>Bảng tổng hợp &amp; Xuất Excel</span>
+            <span id="historyBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-navy text-white text-[11px] font-bold">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- THÔNG BÁO TOAST / MESSAGE BOX -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- 1. MÀN HÌNH ĐĂNG NHẬP TỐI GIẢN -->
+    <section id="view-login" class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-navy text-white px-6 py-5 border-b-4 border-gold">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold">Ngân hàng 40 câu hỏi trắc nghiệm khách quan</p>
+          <h2 class="text-xl sm:text-2xl font-bold mt-1">Đăng nhập phòng thi trực tuyến</h2>
+          <p class="text-sm text-slate-200 mt-1">Vui lòng nhập đầy đủ thông tin tối giản bên dưới để bắt đầu làm bài (45 phút).</p>
+        </div>
+
+        <form id="loginForm" class="p-6 sm:p-8 space-y-5" onsubmit="startExam(event)">
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-navy mb-1.5">
+              Họ và tên <span class="text-crimson">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              required
+              placeholder="Ví dụ: Nguyễn Văn An"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-base transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentDob" class="block text-sm font-bold text-navy mb-1.5">
+                Ngày, tháng, năm sinh <span class="text-crimson">*</span>
+              </label>
+              <input
+                type="date"
+                id="studentDob"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-base transition"
+              />
+            </div>
+
+            <div>
+              <label for="studentClass" class="block text-sm font-bold text-navy mb-1.5">
+                Tên lớp <span class="text-crimson">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentClass"
+                list="classSuggestions"
+                required
+                placeholder="Ví dụ: TSCS 8 - K31S"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none text-base transition"
+              />
+              <datalist id="classSuggestions">
+                <option value="TSCS 8 - K31S"></option>
+                <option value="TSCS 9 - K31S"></option>
+                <option value="TSCS 10 - K31S"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <!-- Tùy chọn đảo câu hỏi / đáp án -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-navy">Tùy chọn đề thi</p>
+              <p class="text-xs text-slate-600">Đảo ngẫu nhiên thứ tự câu hỏi và phương án A/B/C/D khi làm bài.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+                <input type="checkbox" id="shuffleQuestions" checked class="w-4 h-4 accent-navy rounded" />
+                <span>Đảo câu hỏi</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+                <input type="checkbox" id="shuffleOptions" checked class="w-4 h-4 accent-navy rounded" />
+                <span>Đảo đáp án</span>
+              </label>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-crimson hover:bg-red-800 text-white font-bold text-base shadow-lg shadow-red-900/20 transition flex items-center justify-center gap-2"
+          >
+            <span>Bắt đầu làm bài</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. MÀN HÌNH LÀM BÀI THI -->
+    <section id="view-exam" class="hidden">
+      <!-- Thông tin thí sinh & tiến độ -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+          <div><span class="text-slate-500">Thí sinh:</span> <strong id="examStudentName" class="text-navy"></strong></div>
+          <div><span class="text-slate-500">Ngày sinh:</span> <strong id="examStudentDob" class="text-navy"></strong></div>
+          <div><span class="text-slate-500">Lớp:</span> <strong id="examStudentClass" class="text-navy"></strong></div>
+          <div><span class="text-slate-500">Đã trả lời:</span> <strong id="answeredCount" class="text-crimson">0/40</strong></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-crimson hover:bg-red-800 text-white text-sm font-bold shadow transition">
+            Nộp bài sớm
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột câu hỏi chính -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="questionCard" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span id="questionBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-navy text-gold">
+                Câu 1 / 40
+              </span>
+              <button type="button" id="flagBtn" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                Đánh dấu xem lại
+              </button>
+            </div>
+
+            <h3 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></h3>
+
+            <div id="optionsContainer" class="space-y-3"></div>
+
+            <div class="mt-7 pt-5 border-t border-slate-200 flex items-center justify-between gap-3">
+              <button type="button" id="prevBtn" onclick="navigateQuestion(currentIndex - 1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+                ← Câu trước
+              </button>
+              <button type="button" id="nextBtn" onclick="navigateQuestion(currentIndex + 1)" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navyDark text-white text-sm font-semibold transition">
+                Câu tiếp theo →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh điều hướng 40 câu -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 p-5 lg:sticky lg:top-28">
+          <h4 class="text-sm font-bold text-navy uppercase tracking-wider mb-3">Danh sách 40 câu hỏi</h4>
+          <div id="questionNavGrid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 mb-4"></div>
+          <div class="flex flex-wrap gap-3 text-xs text-slate-600 border-t border-slate-100 pt-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-navy inline-block"></span> Đang chọn</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-100 border border-blue-400 inline-block"></span> Đã trả lời</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-100 border-b-2 border-gold inline-block"></span> Đánh dấu</span>
+          </div>
+          <button type="button" onclick="confirmSubmitExam()" class="mt-4 w-full py-3 rounded-xl bg-crimson hover:bg-red-800 text-white font-bold text-sm transition">
+            Nộp bài &amp; Xem điểm ngay
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH KẾT QUẢ & ĐỐI CHIẾU CĂN CỨ PHÁP LÝ -->
+    <section id="view-result" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="hero-pattern text-white p-6 sm:p-8 border-b-4 border-gold">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gold font-bold">Kết quả bài thi trực tuyến</p>
+              <h2 id="resStudentName" class="text-2xl sm:text-3xl font-extrabold mt-1"></h2>
+              <p id="resStudentMeta" class="text-sm text-slate-200 mt-1"></p>
+            </div>
+            <div class="flex items-center gap-4 bg-navyDark/80 border border-gold/60 rounded-2xl px-6 py-4">
+              <div class="text-center">
+                <div class="text-xs uppercase text-gold font-semibold">Điểm hệ 10</div>
+                <div id="resScore10" class="text-3xl sm:text-4xl font-extrabold text-white">0.00</div>
+              </div>
+              <div class="h-10 w-px bg-white/20"></div>
+              <div class="text-center">
+                <div class="text-xs uppercase text-gold font-semibold">Số câu đúng</div>
+                <div id="resCorrectCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0/40</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" onclick="setResultFilter('all')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white">Tất cả (40)</button>
+            <button type="button" data-filter="correct" onclick="setResultFilter('correct')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Câu đúng</button>
+            <button type="button" data-filter="wrong" onclick="setResultFilter('wrong')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Câu sai</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportExcel()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow transition flex items-center gap-1.5">
+              <span>Tải Excel kết quả vừa thi (.xlsx)</span>
+            </button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+              In / Lưu PDF
+            </button>
+            <button type="button" onclick="showView('login')" class="px-4 py-2 rounded-xl bg-navy hover:bg-navyDark text-white text-sm font-semibold transition">
+              Thi lại / Thí sinh mới
+            </button>
+          </div>
+        </div>
+
+        <div id="resultReviewList" class="p-5 sm:p-6 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. BẢNG TỔNG HỢP LỊCH SỬ & XUẤT EXCEL -->
+    <section id="view-dashboard" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-navy text-white px-6 py-5 border-b-4 border-gold flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-gold font-semibold">Quản lý &amp; Thống kê</p>
+            <h2 class="text-xl sm:text-2xl font-bold mt-0.5">Bảng tổng hợp kết quả thi</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="syncHistoryFromCloud(false)" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/25 transition">
+              Làm mới dữ liệu
+            </button>
+            <button type="button" onclick="exportExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition">
+              Xuất file Excel (.xlsx)
+            </button>
+            <button type="button" onclick="clearHistory()" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-red-800 text-white text-sm font-semibold transition">
+              Xóa lịch sử
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-navy border-b-2 border-slate-200">
+                <th class="py-3 px-3 font-bold">STT</th>
+                <th class="py-3 px-3 font-bold">Họ và tên</th>
+                <th class="py-3 px-3 font-bold">Ngày sinh</th>
+                <th class="py-3 px-3 font-bold">Lớp</th>
+                <th class="py-3 px-3 font-bold text-center">Đúng/40</th>
+                <th class="py-3 px-3 font-bold text-center">Điểm</th>
+                <th class="py-3 px-3 font-bold text-center">Tỷ lệ</th>
+                <th class="py-3 px-3 font-bold">Thời gian nộp</th>
+                <th class="py-3 px-3 font-bold text-center no-print">Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL XÁC NHẬN NỘP BÀI -->
+  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border-t-4 border-crimson">
+      <h3 class="text-lg font-extrabold text-navy">Xác nhận nộp bài thi</h3>
+      <p id="submitModalText" class="text-sm text-slate-600 mt-2"></p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Làm tiếp
+        </button>
+        <button type="button" onclick="submitExam()" class="px-5 py-2 rounded-xl bg-crimson hover:bg-red-800 text-white text-sm font-bold">
+          Đồng ý nộp bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-navyDark text-slate-300 text-xs py-4 px-6 border-t-2 border-gold/60 mt-10 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>HỌC VIỆN CẢNH SÁT NHÂN DÂN – KHOA CẢNH SÁT HÌNH SỰ</span>
+      <span>Hội thi học tốt trực tuyến “Tìm hiểu điểm mới của Bộ Luật Hình sự năm 2026”</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // NGÂN HÀNG 40 CÂU HỎI TRẮC NGHIỆM BLHS NĂM 2026 (NGUYÊN VĂN)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      { id: 1, q: "Theo Điều 1 BLHS năm 2026 (số 36/2026/QH16), Bộ luật Hình sự quy định về những nội dung cơ bản nào?", options: { A: "Tội phạm và hình phạt", B: "Tội phạm, trách nhiệm hình sự và hình phạt", C: "Tội phạm, biện pháp tư pháp và hình phạt", D: "Trách nhiệm hình sự của cá nhân, pháp nhân và hình phạt" }, answer: "B", basis: "Điều 1 BLHS năm 2026 bổ sung 'trách nhiệm hình sự' so với BLHS năm 2015." },
+      { id: 2, q: "Điểm mới nổi bật tại Điều 2 BLHS năm 2026 về cơ sở của trách nhiệm hình sự đối với pháp nhân thương mại là gì?", options: { A: "Chỉ pháp nhân thương mại phạm tội tại Điều 76 mới chịu trách nhiệm hình sự", B: "Pháp nhân thương mại chịu trách nhiệm hình sự về mọi tội phạm do cá nhân nhân danh thực hiện", C: "Pháp nhân thương mại chỉ phải chịu trách nhiệm hình sự về tội được quy định tại Điều 79 khi có đủ các điều kiện theo Điều 78", D: "Pháp nhân thương mại chịu trách nhiệm hình sự theo quyết định của Viện kiểm sát" }, answer: "C", basis: "Điều 2 khoản 2 BLHS năm 2026 dẫn chiếu Điều 79 (phạm vi) và Điều 78 (điều kiện)." },
+      { id: 3, q: "Điểm mới nào được bổ sung vào nguyên tắc khoan hồng đối với người phạm tội tại Điều 3 BLHS năm 2026?", options: { A: "Được miễn hình phạt nếu nộp đủ án phí", B: "Tự nguyện nhận tội và chấp nhận hình phạt được đề nghị", C: "Có người bảo lãnh tại địa phương", D: "Được giảm nhẹ nếu lần đầu phạm tội nghiêm trọng" }, answer: "B", basis: "Điều 3 khoản 1 điểm đ BLHS năm 2026 bổ sung tình tiết tự nguyện nhận tội và chấp nhận hình phạt được đề nghị." },
+      { id: 4, q: "Theo Điều 3 khoản 2 BLHS năm 2026, điểm mới về nguyên tắc nghiêm trị đối với pháp nhân thương mại là gì?", options: { A: "Nghiêm trị pháp nhân thương mại có vốn điều lệ lớn", B: "Nghiêm trị pháp nhân thương mại được thành lập chỉ để phục vụ mục đích phạm tội; gây hậu quả đặc biệt nghiêm trọng; lợi dụng thiên tai, dịch bệnh, chiến tranh hoặc không khắc phục hậu quả", C: "Nghiêm trị mọi pháp nhân thương mại tái phạm", D: "Chỉ nghiêm trị pháp nhân thương mại nước ngoài" }, answer: "B", basis: "Điều 3 khoản 2 điểm c BLHS năm 2026 làm rõ các trường hợp nghiêm trị pháp nhân thương mại." },
+      { id: 5, q: "Điều 5 BLHS năm 2026 mở rộng phạm vi áp dụng hiệu lực lãnh thổ thêm không gian nào so với BLHS năm 2015?", options: { A: "Vùng đặc quyền kinh tế của nước láng giềng", B: "Không gian mạng quốc gia của Việt Nam", C: "Trụ sở cơ quan đại diện Việt Nam ở nước ngoài", D: "Vùng trời quốc tế" }, answer: "B", basis: "Điều 5 khoản 1 BLHS năm 2026 bổ sung 'hoặc trên không gian mạng quốc gia của Việt Nam'." },
+      { id: 6, q: "Theo Điều 6 khoản 2 BLHS năm 2026, người nước ngoài phạm tội ở ngoài lãnh thổ Việt Nam có thể bị truy cứu trách nhiệm hình sự khi xâm hại quyền, lợi ích hợp pháp của chủ thể nào?", options: { A: "Chỉ công dân Việt Nam", B: "Cơ quan, tổ chức, công dân Việt Nam hoặc lợi ích của Việt Nam", C: "Chỉ cơ quan nhà nước Việt Nam", D: "Doanh nghiệp có vốn đầu tư nước ngoài tại Việt Nam" }, answer: "B", basis: "Điều 6 khoản 2 BLHS năm 2026 bổ sung 'cơ quan, tổ chức' bên cạnh công dân Việt Nam." },
+      { id: 7, q: "Điểm mới về hiệu lực của BLHS về thời gian (Điều 7 khoản 3 BLHS năm 2026) bổ sung thêm quy định có lợi nào sau đây?", options: { A: "Tạm hoãn truy cứu trách nhiệm hình sự", B: "Hoãn thi hành án tử hình", C: "Giảm mức tiền phạt tối thiểu", D: "Xóa án tích đương nhiên" }, answer: "A", basis: "Điều 7 khoản 3 BLHS năm 2026 bổ sung 'tạm hoãn truy cứu trách nhiệm hình sự'." },
+      { id: 8, q: "Theo Điều 8 khoản 1 BLHS năm 2026, khái niệm tội phạm được điều chỉnh như thế nào so với BLHS năm 2015?", options: { A: "Bỏ cụm từ 'hoặc pháp nhân thương mại' trong định nghĩa chung về tội phạm", B: "Bổ sung thêm yếu tố lỗi cố ý trực tiếp", C: "Loại bỏ dấu hiệu nguy hiểm cho xã hội", D: "Gộp cả vi phạm hành chính có tính chất lặp lại" }, answer: "A", basis: "Điều 8 khoản 1 BLHS năm 2026 quy định tội phạm là hành vi do người có năng lực trách nhiệm hình sự thực hiện." },
+      { id: 9, q: "Điểm mới quan trọng tại Điều 12 khoản 2 BLHS năm 2026 đối với người từ đủ 14 tuổi đến dưới 16 tuổi là gì?", options: { A: "Bỏ trách nhiệm hình sự đối với tội phạm rất nghiêm trọng", B: "Cập nhật danh mục điều luật áp dụng theo cấu trúc mới và thêm cụm từ 'trừ trường hợp điều luật có quy định khác'", C: "Tăng tuổi chịu trách nhiệm hình sự lên đủ 15 tuổi", D: "Áp dụng cho mọi tội phạm có tính chất côn đồ" }, answer: "B", basis: "Điều 12 khoản 2 BLHS năm 2026 dẫn chiếu danh mục điều luật mới và thêm ngoại lệ." },
+      { id: 10, q: "Theo Điều 14 khoản 1 BLHS năm 2026, chuẩn bị phạm tội được xác định gắn với yếu tố nào?", options: { A: "Thành lập nhóm tội phạm nói chung", B: "Thực hiện một tội phạm cụ thể được quy định trong Bộ luật này", C: "Mọi hành vi mua sắm công cụ trên mạng", D: "Chỉ áp dụng khi có sự bàn bạc từ 03 người trở lên" }, answer: "B", basis: "Điều 14 khoản 1 BLHS năm 2026 nhấn mạnh chuẩn bị để thực hiện một tội phạm cụ thể." },
+      { id: 11, q: "Điều 14 khoản 4 BLHS năm 2026 quy định trách nhiệm hình sự đối với người thành lập hoặc tham gia nhóm tội phạm có tổ chức ra sao?", options: { A: "Không phải chịu trách nhiệm hình sự nếu chưa gây hậu quả", B: "Chỉ chịu trách nhiệm hình sự về tội khủng bố", C: "Phải chịu trách nhiệm hình sự về hành vi chuẩn bị phạm tội nếu nhằm thực hiện tội phạm cụ thể tại khoản 2 Điều 14", D: "Chỉ bị xử lý hành chính" }, answer: "C", basis: "Điều 14 khoản 4 BLHS năm 2026 quy định rõ trách nhiệm chuẩn bị phạm tội của nhóm có tổ chức." },
+      { id: 12, q: "Điều 18 BLHS năm 2026 là quy định mới về nội dung nào?", options: { A: "Che giấu tội phạm", B: "Nhóm tội phạm có tổ chức", C: "Tự ý nửa chừng chấm dứt việc phạm tội", D: "Phạm tội chưa đạt" }, answer: "B", basis: "BLHS năm 2026 bổ sung Điều 18 quy định về Nhóm tội phạm có tổ chức (từ 03 người trở lên)." },
+      { id: 13, q: "Theo Điều 18 BLHS năm 2026, nhóm tội phạm có tổ chức có số lượng tối thiểu là bao nhiêu người?", options: { A: "02 người trở lên", B: "03 người trở lên", C: "05 người trở lên", D: "04 người trở lên" }, answer: "B", basis: "Điều 18 BLHS năm 2026 quy định cơ cấu gồm 03 người trở lên." },
+      { id: 14, q: "Điểm mới tại Điều 20 khoản 3 BLHS năm 2026 về người bào chữa không tố giác tội phạm là gì?", options: { A: "Miễn trừ tuyệt đối trong mọi trường hợp", B: "Chi tiết hóa các trường hợp ngoại lệ phải tố giác (Chương XII, Điều 379, khoản 2 và khoản 3 Điều 14)", C: "Chỉ phải tố giác khi thân chủ đã bị khởi tố", D: "Bỏ trách nhiệm tố giác tội phạm đặc biệt nghiêm trọng" }, answer: "B", basis: "Điều 20 khoản 3 BLHS năm 2026 liệt kê cụ thể các điểm a, b, c, d." },
+      { id: 15, q: "Theo Điều 23 khoản 3 BLHS năm 2026, trường hợp nào KHÔNG coi là vượt quá giới hạn phòng vệ chính đáng?", options: { A: "Chống trả sau khi người tấn công đã bỏ chạy", B: "Chống trả lại người dùng vũ khí quân dụng tấn công trái pháp luật hoặc hành vi dùng vũ lực giết người đến khi hành vi xâm hại kết thúc", C: "Đánh trả bằng hung khí nguy hiểm khi bị tát", D: "Chống trả người có hành vi xâm phạm tài sản nhỏ" }, answer: "B", basis: "Điều 23 khoản 3 BLHS năm 2026 bổ sung quy định bảo vệ người chống trả vũ khí quân dụng/vũ lực giết người." },
+      { id: 16, q: "Điều 26 BLHS năm 2026 mở rộng loại trừ trách nhiệm hình sự sang các trường hợp nào?", options: { A: "Rủi ro trong đầu tư chứng khoán cá nhân", B: "Thử nghiệm có kiểm soát và thực hiện nhiệm vụ, giải pháp đổi mới, sáng tạo trong thực thi công vụ", C: "Sai sót do thiếu trách nhiệm trong quản lý", D: "Vi phạm quy trình nhưng không gây thiệt hại" }, answer: "B", basis: "Điều 26 BLHS năm 2026 bổ sung điểm b và điểm c khoản 1." },
+      { id: 17, q: "Theo Điều 28 BLHS năm 2026, điều kiện để người thuộc lực lượng vũ trang nhân dân không phải chịu trách nhiệm hình sự khi gây thiệt hại là gì?", options: { A: "Có mệnh lệnh bằng văn bản của cấp trên", B: "Được giao nhiệm vụ chuyên trách, trực tiếp thực hiện nhiệm vụ và đã thực hiện đúng, đầy đủ trách nhiệm trong phạm vi được giao", C: "Tự nguyện bồi thường thiệt hại sau sự việc", D: "Hậu quả chỉ dừng ở mức thương tích dưới 31%" }, answer: "B", basis: "Điều 28 BLHS năm 2026 quy định mới về gây thiệt hại khi thực hiện nhiệm vụ quốc phòng, an ninh, phòng, chống tội phạm." },
+      { id: 18, q: "Theo Điều 29 khoản 3 BLHS năm 2026, thời gian nào không tính vào thời hiệu truy cứu trách nhiệm hình sự?", options: { A: "Thời gian tại ngoại", B: "Thời gian người phạm tội được tạm hoãn truy cứu trách nhiệm hình sự", C: "Thời gian khiếu nại quyết định khởi tố", D: "Thời gian giám định pháp y tâm thần" }, answer: "B", basis: "Điều 29 khoản 3 BLHS năm 2026 bổ sung quy định loại trừ thời gian tạm hoãn truy cứu." },
+      { id: 19, q: "Theo Điều 31 BLHS năm 2026, thời hạn tạm hoãn truy cứu trách nhiệm hình sự tối đa là bao lâu và được gia hạn thế nào?", options: { A: "Tối đa 01 năm, gia hạn 01 lần không quá 01 năm", B: "Không quá 02 năm, có thể gia hạn 01 lần nhưng không quá 01 năm", C: "Không quá 03 năm, không được gia hạn", D: "Không quá 02 năm, gia hạn 02 lần mỗi lần 06 tháng" }, answer: "B", basis: "Điều 31 khoản 2 BLHS năm 2026 quy định thời hạn tối đa 02 năm, gia hạn 01 lần tối đa 01 năm." },
+      { id: 20, q: "Điều kiện tiên quyết để người phạm tội được xem xét tạm hoãn truy cứu trách nhiệm hình sự theo Điều 31 BLHS năm 2026 là gì?", options: { A: "Là tội phạm ít nghiêm trọng", B: "Hành vi gây thiệt hại về kinh tế vì lợi ích chung và không tham nhũng", C: "Đã nộp 50% tiền phạt", D: "Có sự đồng ý của tất cả người bị hại" }, answer: "B", basis: "Điều 31 khoản 1 BLHS năm 2026 yêu cầu thiệt hại kinh tế vì lợi ích chung và không tham nhũng." },
+      { id: 21, q: "Theo Điều 32 khoản 1 điểm c BLHS năm 2026, người phạm tội được miễn trách nhiệm hình sự bắt buộc trong trường hợp nào?", options: { A: "Tội phạm rất nghiêm trọng do vô ý đã bồi thường", B: "Tội phạm ít nghiêm trọng do vô ý, nghiêm trọng do vô ý gây thiệt hại sức khỏe, danh dự, nhân phẩm hoặc tài sản đã tự nguyện khắc phục và được bị hại hòa giải, đề nghị miễn", C: "Mọi tội phạm ít nghiêm trọng do cố ý", D: "Tự thú sau khi có quyết định truy nã" }, answer: "B", basis: "Điều 32 khoản 1 điểm c BLHS năm 2026 chuyển diện này sang miễn trách nhiệm hình sự bắt buộc." },
+      { id: 22, q: "Theo Điều 38 khoản 3 BLHS năm 2026, mức phạt tiền chính đối với cá nhân không được thấp hơn bao nhiêu?", options: { A: "1.000.000 đồng", B: "5.000.000 đồng", C: "10.000.000 đồng", D: "2.000.000 đồng" }, answer: "B", basis: "Điều 38 khoản 3 BLHS năm 2026 nâng mức phạt tiền tối thiểu từ 1.000.000 đồng lên 5.000.000 đồng." },
+      { id: 23, q: "Theo Điều 41 khoản 2 BLHS năm 2026, không áp dụng hình phạt tù có thời hạn đối với trường hợp nào?", options: { A: "Người lần đầu phạm tội ít nghiêm trọng do vô ý và có nơi cư trú rõ ràng", B: "Người lần đầu phạm tội ít nghiêm trọng do vô ý", C: "Người phạm tội ít nghiêm trọng có nhiều tình tiết giảm nhẹ", D: "Người dưới 18 tuổi phạm tội nghiêm trọng" }, answer: "B", basis: "Điều 41 khoản 2 BLHS năm 2026 lược bỏ điều kiện 'và có nơi cư trú rõ ràng'." },
+      { id: 24, q: "Theo Điều 43 khoản 2 BLHS năm 2026, hình phạt tử hình được quy định theo cách thể hiện mới nào?", options: { A: "Gộp chung trong một đoạn văn như BLHS 2015", B: "Tách thành 03 điểm (a, b, c) tương ứng các nhóm không áp dụng tử hình", C: "Mở rộng sang tội phạm rất nghiêm trọng có tổ chức", D: "Áp dụng cho người từ đủ 75 tuổi nếu tái phạm nguy hiểm" }, answer: "B", basis: "Điều 43 khoản 2 BLHS năm 2026 tách thành điểm a, b, c để phân biệt rõ với khoản 3." },
+      { id: 25, q: "Theo Điều 49 BLHS năm 2026, biện pháp tư pháp nào được bổ sung vào danh mục đối với người phạm tội?", options: { A: "Tịch thu phương tiện thông tin", B: "Khôi phục lại tình trạng ban đầu", C: "Cấm xuất cảnh", D: "Phong tỏa tài khoản" }, answer: "B", basis: "Điều 49 khoản 1 điểm c BLHS năm 2026 bổ sung 'Khôi phục lại tình trạng ban đầu'." },
+      { id: 26, q: "Theo Điều 54 khoản 1 điểm y BLHS năm 2026, tình tiết giảm nhẹ mới được bổ sung là gì?", options: { A: "Tự nguyện nộp lại tài sản tham ô", B: "Phạm tội trong trường hợp thực hiện nhiệm vụ, giải pháp đổi mới, sáng tạo vì lợi ích chung", C: "Có người thân là liệt sĩ", D: "Đã chấp hành xong nghĩa vụ dân sự" }, answer: "B", basis: "Điều 54 khoản 1 điểm y BLHS năm 2026 bổ sung tình tiết giảm nhẹ liên quan đổi mới, sáng tạo." },
+      { id: 27, q: "Theo Điều 55 khoản 1 điểm d BLHS năm 2026, tình tiết tăng nặng mới được bổ sung là gì?", options: { A: "Phạm tội qua không gian mạng", B: "Khủng bố nhằm chống chính quyền nhân dân", C: "Lợi dụng chức vụ trong doanh nghiệp tư nhân", D: "Xúi giục người dưới 16 tuổi" }, answer: "B", basis: "Điều 55 khoản 1 điểm d BLHS năm 2026 bổ sung 'Khủng bố nhằm chống chính quyền nhân dân'." },
+      { id: 28, q: "Theo Điều 56 khoản 1 BLHS năm 2026, tái phạm được xác định trong trường hợp nào?", options: { A: "Đã bị kết án, chưa được xóa án tích mà phạm tội cố ý hoặc rất nghiêm trọng, đặc biệt nghiêm trọng do vô ý", B: "Đã bị kết án, chưa được xóa án tích mà lại thực hiện hành vi phạm tội do cố ý", C: "Phạm tội 02 lần trở lên chưa bị xét xử", D: "Đã bị xử phạt hành chính cùng hành vi" }, answer: "B", basis: "Điều 56 khoản 1 BLHS năm 2026 bỏ trường hợp tái phạm do vô ý." },
+      { id: 29, q: "Điều 57 BLHS năm 2026 bổ sung cơ chế quyết định hình phạt dưới mức thấp nhất của khung trong trường hợp nào?", options: { A: "Tự nguyện nhận tội, chủ động khai báo và chấp nhận hình phạt được đề nghị", B: "Có 01 tình tiết giảm nhẹ đặc biệt", C: "Người phạm tội là thương binh", D: "Đã bồi thường 1/3 thiệt hại" }, answer: "A", basis: "Điều 57 khoản 1 điểm b và khoản 2 điểm c BLHS năm 2026 bổ sung cơ chế gắn với tự nguyện nhận tội, chấp nhận hình phạt." },
+      { id: 30, q: "Theo Điều 59 khoản 1 BLHS năm 2026, khi tổng hợp hình phạt của nhiều bản án, thời gian đã chấp hành của bản án trước được xử lý thế nào?", options: { A: "Trừ vào thời hạn chấp hành hình phạt chung", B: "Tính vào thời gian đã chấp hành hình phạt chung", C: "Không tính nếu bản án trước là cải tạo không giam giữ", D: "Quy đổi theo tỷ lệ 1:2" }, answer: "B", basis: "Điều 59 khoản 1 BLHS năm 2026 chỉnh sửa thành 'được tính vào thời gian đã chấp hành hình phạt chung'." },
+      { id: 31, q: "Theo Điều 63 khoản 4 BLHS năm 2026, thời hiệu thi hành bản án đối với hình phạt bổ sung tính từ thời điểm nào?", options: { A: "Luôn tính từ ngày bản án có hiệu lực pháp luật", B: "Tính từ ngày chấp hành xong hình phạt chính (trừ trường hợp hình phạt chính là cảnh cáo, phạt tiền, cải tạo không giam giữ, trục xuất hoặc án treo)", C: "Tính từ ngày ra quyết định thi hành án", D: "Không có thời hiệu thi hành" }, answer: "B", basis: "Điều 63 khoản 4 BLHS năm 2026 tách biệt rõ thời điểm tính cho hình phạt chính và hình phạt bổ sung." },
+      { id: 32, q: "Theo Điều 66 khoản 1 BLHS năm 2026, điều kiện để xét giảm mức hình phạt đã tuyên bổ sung thêm yêu cầu nào?", options: { A: "Đã chấp hành xong toàn bộ nghĩa vụ dân sự", B: "Đã nộp án phí và chấp hành được một phần hình phạt bổ sung là hình phạt tiền", C: "Có đơn xin giảm án của gia đình", D: "Không có tiền án, tiền sự" }, answer: "B", basis: "Điều 66 khoản 1 BLHS năm 2026 bổ sung điều kiện đã nộp án phí và chấp hành một phần hình phạt tiền." },
+      { id: 33, q: "Theo Điều 69 khoản 1 BLHS năm 2026, điều kiện nào của BLHS năm 2015 không còn được liệt kê là điều kiện chung trong khoản 1 về tha tù trước thời hạn có điều kiện?", options: { A: "Có nhiều tiến bộ, có ý thức cải tạo tốt", B: "Phạm tội lần đầu và có nơi cư trú rõ ràng", C: "Đã chấp hành xong án phí", D: "Không thuộc trường hợp loại trừ" }, answer: "B", basis: "Điều 69 khoản 1 BLHS năm 2026 lược bỏ 'Phạm tội lần đầu' và 'Có nơi cư trú rõ ràng' khỏi khoản 1." },
+      { id: 34, q: "Theo Điều 71 khoản 1 BLHS năm 2026, đối tượng nào có thể được tạm đình chỉ chấp hành hình phạt tù?", options: { A: "Chỉ người đang chấp hành tù có thời hạn", B: "Người đang chấp hành tù có thời hạn thuộc khoản 1 Điều 70 hoặc tù chung thân bị bệnh nặng (điểm a khoản 1 Điều 70)", C: "Mọi phạm nhân bị ốm thông thường", D: "Người đang chấp hành án treo" }, answer: "B", basis: "Điều 71 khoản 1 BLHS năm 2026 mở rộng cho tù chung thân bị bệnh nặng." },
+      { id: 35, q: "Theo Điều 73 và Điều 74 BLHS năm 2026, trường hợp nào được loại trừ khi xét điều kiện đã thực hiện xong nghĩa vụ dân sự để xóa án tích?", options: { A: "Người bị kết án đang khiếu nại giám đốc thẩm", B: "Đã hết thời hiệu yêu cầu thi hành án hoặc người được thi hành án/đại diện yêu cầu đình chỉ thi hành án theo Luật Thi hành án dân sự", C: "Người bị kết án dưới 18 tuổi", D: "Nghĩa vụ dân sự dưới 10 triệu đồng" }, answer: "B", basis: "Điều 73 khoản 2 và Điều 74 khoản 2 BLHS năm 2026 bổ sung ngoại lệ này." },
+      { id: 36, q: "Theo Điều 80 khoản 2 BLHS năm 2026, mức phạt tiền tối thiểu đối với pháp nhân thương mại là bao nhiêu?", options: { A: "50.000.000 đồng", B: "100.000.000 đồng", C: "200.000.000 đồng", D: "500.000.000 đồng" }, answer: "B", basis: "Điều 80 khoản 2 BLHS năm 2026 nâng mức phạt tiền tối thiểu từ 50 triệu lên 100 triệu đồng." },
+      { id: 37, q: "Theo Điều 89 BLHS năm 2026, pháp nhân thương mại được miễn hình phạt có bị coi là có án tích không?", options: { A: "Có, trong thời hạn 01 năm", B: "Không bị coi là có án tích", C: "Có, nếu phạm tội về môi trường", D: "Tùy thuộc quyết định của Tòa án" }, answer: "B", basis: "Điều 89 BLHS năm 2026 bổ sung quy định pháp nhân thương mại được miễn hình phạt không bị coi là có án tích." },
+      { id: 38, q: "Theo Điều 133 BLHS năm 2026, Tội mua bán người được mở rộng độ tuổi nạn nhân như thế nào so với Điều 151 BLHS năm 2015?", options: { A: "Từ dưới 15 tuổi lên dưới 16 tuổi", B: "Từ dưới 16 tuổi lên dưới 18 tuổi", C: "Từ dưới 14 tuổi lên dưới 16 tuổi", D: "Không thay đổi độ tuổi" }, answer: "B", basis: "Điều 133 BLHS năm 2026 đổi tên thành Tội mua bán người dưới 18 tuổi." },
+      { id: 39, q: "Theo Điều 137 BLHS năm 2026, hành vi nào được tách thành tội danh riêng so với Điều 154 BLHS năm 2015?", options: { A: "Mua bán bộ phận cơ thể người", B: "Tổ chức hoặc môi giới mua bán tinh trùng, noãn, phôi, bào thai người", C: "Chiếm đoạt mô tái sinh", D: "Đánh tráo trẻ sơ sinh" }, answer: "B", basis: "Điều 137 BLHS năm 2026 quy định riêng tội tổ chức hoặc môi giới mua bán tinh trùng, noãn, phôi, bào thai người." },
+      { id: 40, q: "Trong cấu trúc Điều 116 BLHS năm 2026 (Tội cố ý gây thương tích...), cách ghi ngưỡng tỷ lệ tổn thương cơ thể được điều chỉnh ra sao?", options: { A: "Từ 11% đến 30%; từ 31% đến 60%", B: "Từ 11% đến dưới 31%; từ 31% đến dưới 61%", C: "Từ 10% đến 30%; từ 30% đến 60%", D: "Từ 12% đến 31%; từ 32% đến 61%" }, answer: "B", basis: "BLHS năm 2026 thống nhất cách xác định ngưỡng 'đến dưới 31%', 'đến dưới 61%' để tránh khoảng trống pháp lý." }
+    ];
+
+    const STORAGE_KEY = 'hvcsnd_blhs2026_results_v1';
+    const EXAM_DURATION_SEC = 45 * 60;
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwiZXBrcN7qqqcK0VLegdO9uBVj6n1B99HzbNE92wVYyhYsb29xXCOCL8VKef-YzRg3/exec';
+    let isSubmittingExam = false;
+
+    let examState = {
+      student: null,
+      questions: [], // { id, q, answer, basis, displayOrder, optionMap: [{letter, text}] }
+      answers: {},   // questionId -> selectedLetter (A/B/C/D)
+      flagged: {},   // questionId -> boolean
+      currentIndex: 0,
+      startedAt: null,
+      remainingSec: EXAM_DURATION_SEC,
+      timerInterval: null,
+      active: false
+    };
+
+    let latestResult = null;
+    let currentFilter = 'all';
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'bg-navy text-white border-gold',
+        success: 'bg-emerald-700 text-white border-emerald-300',
+        error: 'bg-crimson text-white border-red-300'
+      };
+      const el = document.createElement('div');
+      el.className = `${colors[type] || colors.info} border-l-4 px-4 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function getHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        updateHistoryBadge();
+      } catch (e) {
+        showToast('Không thể lưu lịch sử vào trình duyệt.', 'error');
+      }
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById('historyBadge');
+      if (badge) badge.textContent = String(getHistory().length);
+    }
+
+    async function sendResultToSheet(record, attempt = 1) {
+      if (!WEBHOOK_URL) return { ok: false, reason: 'no_url' };
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) return { ok: true };
+        throw new Error(data.error || `HTTP ${res.status}`);
+      } catch (err) {
+        if (attempt < 3) {
+          await new Promise(r => setTimeout(r, 1000 * attempt));
+          return sendResultToSheet(record, attempt + 1);
+        }
+        return { ok: false, reason: String(err) };
+      }
+    }
+
+    async function syncHistoryFromCloud(silent = false) {
+      if (!WEBHOOK_URL) return;
+      try {
+        const res = await fetch(`${WEBHOOK_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.records)) {
+          const local = getHistory();
+          const map = new Map();
+          [...data.records, ...local].forEach(item => {
+            if (!item) return;
+            const key = String(item.id || `${item.name}_${item.submittedAt}`);
+            if (!map.has(key)) map.set(key, item);
+          });
+          const merged = Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+          saveHistory(merged);
+          renderHistoryTable();
+          if (!silent) showToast('Đã cập nhật bảng tổng hợp từ Google Sheets.', 'success');
+        }
+      } catch (e) {
+        if (!silent) showToast('Không tải được dữ liệu chung, đang hiển thị bản lưu máy.', 'error');
+      }
+    }
+
+    function showView(viewName) {
+      ['login', 'exam', 'result', 'dashboard'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      if (viewName === 'dashboard') {
+        renderHistoryTable();
+        syncHistoryFromCloud(true);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatDateVN(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startExam(event) {
+      event.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const dob = document.getElementById('studentDob').value;
+      const studentClass = document.getElementById('studentClass').value.trim();
+      const doShuffleQ = document.getElementById('shuffleQuestions').checked;
+      const doShuffleO = document.getElementById('shuffleOptions').checked;
+
+      if (!name || !dob || !studentClass) {
+        showToast('Vui lòng nhập đầy đủ Họ tên, Ngày sinh và Tên lớp.', 'error');
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const baseQuestions = doShuffleQ ? shuffleArray(QUESTIONS_BANK) : QUESTIONS_BANK.slice();
+
+      const preparedQuestions = baseQuestions.map((item, idx) => {
+        const order = doShuffleO ? shuffleArray(letters) : letters.slice();
+        const optionMap = order.map((origLetter, i) => ({
+          displayLetter: letters[i],
+          originalLetter: origLetter,
+          text: item.options[origLetter]
+        }));
+        return {
+          ...item,
+          displayIndex: idx + 1,
+          optionMap
+        };
+      });
+
+      examState = {
+        student: { name, dob, dobVN: formatDateVN(dob), className: studentClass },
+        questions: preparedQuestions,
+        answers: {},
+        flagged: {},
+        currentIndex: 0,
+        startedAt: Date.now(),
+        remainingSec: EXAM_DURATION_SEC,
+        timerInterval: null,
+        active: true
+      };
+
+      document.getElementById('examStudentName').textContent = name;
+      document.getElementById('examStudentDob').textContent = formatDateVN(dob);
+      document.getElementById('examStudentClass').textContent = studentClass;
+
+      document.getElementById('timerBox').classList.remove('hidden');
+      document.getElementById('timerBox').classList.add('flex');
+      updateTimerDisplay();
+
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      examState.timerInterval = setInterval(() => {
+        examState.remainingSec -= 1;
+        updateTimerDisplay();
+        if (examState.remainingSec <= 0) {
+          clearInterval(examState.timerInterval);
+          showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.', 'info');
+          submitExam();
+        }
+      }, 1000);
+
+      buildQuestionNav();
+      renderCurrentQuestion();
+      showView('exam');
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timerDisplay');
+      if (el) el.textContent = formatDuration(Math.max(0, examState.remainingSec));
+    }
+
+    function buildQuestionNav() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+      examState.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `nav-q-${idx}`;
+        btn.textContent = String(idx + 1);
+        btn.className = 'h-9 rounded-lg border border-slate-300 text-xs font-bold bg-slate-50 text-slate-700 hover:border-navy transition';
+        btn.onclick = () => navigateQuestion(idx);
+        grid.appendChild(btn);
+      });
+      refreshQuestionNav();
+    }
+
+    function refreshQuestionNav() {
+      let answered = 0;
+      examState.questions.forEach((q, idx) => {
+        const btn = document.getElementById(`nav-q-${idx}`);
+        if (!btn) return;
+        const isAnswered = Boolean(examState.answers[q.id]);
+        if (isAnswered) answered++;
+        btn.className = 'h-9 rounded-lg border text-xs font-bold transition ' +
+          (idx === examState.currentIndex ? 'nav-pill-active ' : isAnswered ? 'nav-pill-answered ' : 'bg-slate-50 text-slate-700 border-slate-300 ') +
+          (examState.flagged[q.id] ? 'nav-pill-flagged ' : '');
+      });
+      document.getElementById('answeredCount').textContent = `${answered}/${examState.questions.length}`;
+    }
+
+    function navigateQuestion(idx) {
+      if (idx < 0 || idx >= examState.questions.length) return;
+      examState.currentIndex = idx;
+      renderCurrentQuestion();
+      refreshQuestionNav();
+    }
+
+    function toggleFlagCurrent() {
+      const q = examState.questions[examState.currentIndex];
+      examState.flagged[q.id] = !examState.flagged[q.id];
+      renderCurrentQuestion();
+      refreshQuestionNav();
+    }
+
+    function renderCurrentQuestion() {
+      const q = examState.questions[examState.currentIndex];
+      document.getElementById('questionBadge').textContent = `Câu ${examState.currentIndex + 1} / ${examState.questions.length} (Mã gốc: Câu ${q.id})`;
+      document.getElementById('questionText').textContent = q.q;
+
+      const flagBtn = document.getElementById('flagBtn');
+      if (examState.flagged[q.id]) {
+        flagBtn.className = 'px-3 py-1.5 rounded-lg border border-gold bg-amber-50 text-xs font-bold text-amber-900 transition';
+        flagBtn.textContent = '★ Đã đánh dấu';
+      } else {
+        flagBtn.className = 'px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition';
+        flagBtn.textContent = 'Đánh dấu xem lại';
+      }
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const selectedOrig = examState.answers[q.id] || null;
+
+      q.optionMap.forEach(opt => {
+        const isSelected = selectedOrig === opt.originalLetter;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3 ${
+          isSelected
+            ? 'border-navy bg-blue-50/90 shadow-xs'
+            : 'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50'
+        }`;
+        btn.onclick = () => {
+          examState.answers[q.id] = opt.originalLetter;
+          renderCurrentQuestion();
+          refreshQuestionNav();
+        };
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+            isSelected ? 'bg-navy text-gold' : 'bg-slate-100 text-slate-700'
+          }">${opt.displayLetter}</span>
+          <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${opt.text}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      document.getElementById('prevBtn').disabled = examState.currentIndex === 0;
+      document.getElementById('nextBtn').disabled = examState.currentIndex === examState.questions.length - 1;
+    }
+
+    function confirmSubmitExam() {
+      const answered = Object.keys(examState.answers).length;
+      const total = examState.questions.length;
+      const unanswered = total - answered;
+      document.getElementById('submitModalText').textContent =
+        unanswered > 0
+          ? `Bạn mới trả lời ${answered}/${total} câu (còn ${unanswered} câu chưa chọn). Bạn có chắc chắn muốn nộp bài không?`
+          : `Bạn đã hoàn thành ${answered}/${total} câu hỏi. Xác nhận nộp bài và xem điểm ngay?`;
+      const modal = document.getElementById('submitModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSubmitModal() {
+      const modal = document.getElementById('submitModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitExam() {
+      if (isSubmittingExam) return;
+      isSubmittingExam = true;
+      try {
+        closeSubmitModal();
+        if (examState.timerInterval) clearInterval(examState.timerInterval);
+        examState.active = false;
+        document.getElementById('timerBox').classList.add('hidden');
+        document.getElementById('timerBox').classList.remove('flex');
+
+        const total = examState.questions.length;
+        let correctCount = 0;
+        const details = [];
+        const perQuestionCodes = {};
+
+        // Sắp xếp theo mã câu gốc 1..40 để đồng bộ cột C1..C40
+        const sortedByOrig = examState.questions.slice().sort((a, b) => a.id - b.id);
+
+        sortedByOrig.forEach(q => {
+          const userAns = examState.answers[q.id] || '';
+          const isCorrect = userAns === q.answer;
+          if (isCorrect) correctCount++;
+          perQuestionCodes[`C${q.id}`] = userAns || '-';
+          details.push({
+            id: q.id,
+            question: q.q,
+            options: q.options,
+            userAnswer: userAns || 'Chưa chọn',
+            correctAnswer: q.answer,
+            isCorrect,
+            basis: q.basis
+          });
+        });
+
+        const score10 = Number(((correctCount / total) * 10).toFixed(2));
+        const percent = Number(((correctCount / total) * 100).toFixed(1));
+        const spentSec = Math.max(1, Math.round((Date.now() - examState.startedAt) / 1000));
+        const submittedAt = new Date().toLocaleString('vi-VN');
+
+        const record = {
+          id: Date.now(),
+          name: examState.student.name,
+          dob: examState.student.dobVN,
+          className: examState.student.className,
+          correctCount,
+          total,
+          score10,
+          percent,
+          spentTime: formatDuration(spentSec),
+          submittedAt,
+          codes: perQuestionCodes,
+          details
+        };
+
+        latestResult = record;
+        const history = getHistory();
+        history.unshift(record);
+        saveHistory(history);
+
+        renderResultView(record);
+        showView('result');
+
+        const sync = await sendResultToSheet(record);
+        if (sync.ok) {
+          showToast(`Đã nộp & đồng bộ điểm (${score10.toFixed(2)}/10) lên Google Sheets.`, 'success');
+        } else {
+          showToast(`Đã chấm ${score10.toFixed(2)}/10 (lưu tạm máy, chưa đồng bộ được máy chủ).`, 'error');
+        }
+      } finally {
+        isSubmittingExam = false;
+      }
+    }
+
+    function renderResultView(record) {
+      latestResult = record;
+      document.getElementById('resStudentName').textContent = record.name;
+      document.getElementById('resStudentMeta').textContent =
+        `Ngày sinh: ${record.dob}  •  Lớp: ${record.className}  •  Thời gian làm bài: ${record.spentTime}  •  Nộp lúc: ${record.submittedAt}`;
+      document.getElementById('resScore10').textContent = record.score10.toFixed(2);
+      document.getElementById('resCorrectCount').textContent = `${record.correctCount}/${record.total}`;
+
+      currentFilter = 'all';
+      updateFilterButtons();
+      renderResultDetails();
+    }
+
+    function setResultFilter(filter) {
+      currentFilter = filter;
+      updateFilterButtons();
+      renderResultDetails();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === currentFilter;
+        btn.className = `filter-btn px-4 py-2 rounded-xl text-sm transition ${
+          active
+            ? 'font-bold bg-navy text-white'
+            : 'font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+        }`;
+      });
+    }
+
+    function renderResultDetails() {
+      if (!latestResult) return;
+      const list = document.getElementById('resultReviewList');
+      const filtered = latestResult.details.filter(d => {
+        if (currentFilter === 'correct') return d.isCorrect;
+        if (currentFilter === 'wrong') return !d.isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">Không có câu hỏi nào thuộc bộ lọc này.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(d => {
+        const statusBadge = d.isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">ĐÚNG</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-crimson">SAI</span>`;
+
+        const optRows = ['A', 'B', 'C', 'D'].map(letter => {
+          const isRight = letter === d.correctAnswer;
+          const isUser = letter === d.userAnswer;
+          let cls = 'border-slate-200 bg-white text-slate-700';
+          if (isRight) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          else if (isUser && !isRight) cls = 'border-crimson bg-red-50 text-red-950 font-semibold';
+
+          return `<div class="px-3 py-2 rounded-lg border text-sm flex items-start gap-2 ${cls}">
+            <span class="font-extrabold">${letter}.</span>
+            <span>${d.options[letter]}</span>
+          </div>`;
+        }).join('');
+
+        return `
+          <article class="rounded-xl border ${d.isCorrect ? 'border-emerald-200' : 'border-red-200'} bg-white p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-navy">Câu ${d.id}</span>
+              <div class="flex items-center gap-2 text-xs font-semibold">
+                <span class="text-slate-600">Bạn chọn: <strong>${d.userAnswer}</strong></span>
+                <span class="text-emerald-700">Đáp án đúng: <strong>${d.correctAnswer}</strong></span>
+                ${statusBadge}
+              </div>
+            </div>
+            <p class="font-bold text-slate-900 mb-3">${d.question}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">${optRows}</div>
+            <div class="rounded-lg bg-amber-50 border-l-4 border-gold px-3.5 py-2.5 text-xs sm:text-sm text-slate-800">
+              <strong class="text-navy">Căn cứ pháp lý:</strong> ${d.basis}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderHistoryTable() {
+      const history = getHistory();
+      const tbody = document.getElementById('historyTableBody');
+      if (history.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">Chưa có dữ liệu bài thi nào được lưu trên trình duyệt.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = history.map((r, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-3 font-semibold">${idx + 1}</td>
+          <td class="py-3 px-3 font-bold text-navy">${r.name}</td>
+          <td class="py-3 px-3">${r.dob}</td>
+          <td class="py-3 px-3">${r.className}</td>
+          <td class="py-3 px-3 text-center font-semibold">${r.correctCount}/${r.total}</td>
+          <td class="py-3 px-3 text-center font-extrabold text-crimson">${Number(r.score10).toFixed(2)}</td>
+          <td class="py-3 px-3 text-center">${r.percent}%</td>
+          <td class="py-3 px-3 text-xs text-slate-600">${r.submittedAt}</td>
+          <td class="py-3 px-3 text-center no-print">
+            <button type="button" onclick="viewHistoryDetail(${r.id})" class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-navyDark">
+              Xem bài
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function viewHistoryDetail(id) {
+      const record = getHistory().find(r => r.id === id);
+      if (!record) return;
+      renderResultView(record);
+      showView('result');
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateHistoryBadge();
+      renderHistoryTable();
+      showToast('Đã xóa toàn bộ lịch sử kết quả thi trên trình duyệt.', 'info');
+    }
+
+    // =========================================================================
+    // XUẤT FILE EXCEL (.XLSX) 2 SHEET + FALLBACK CSV UTF-8 BOM
+    // =========================================================================
+    function exportExcel() {
+      const history = getHistory();
+      const targetDetails = latestResult ? latestResult.details : (history[0] ? history[0].details : []);
+
+      if (history.length === 0 && targetDetails.length === 0) {
+        showToast('Chưa có dữ liệu kết quả để xuất Excel.', 'error');
+        return;
+      }
+
+      const cHeaders = Array.from({ length: 40 }, (_, i) => `C${i + 1}`);
+      const sheet1Rows = history.map((r, index) => {
+        const row = {
+          'STT': index + 1,
+          'Họ và tên': r.name,
+          'Ngày sinh': r.dob,
+          'Lớp': r.className,
+          'Số câu đúng': r.correctCount,
+          'Tổng số câu': r.total,
+          'Điểm (hệ 10)': r.score10,
+          'Tỷ lệ (%)': r.percent,
+          'Thời gian nộp': r.submittedAt
+        };
+        cHeaders.forEach(code => {
+          row[code] = (r.codes && r.codes[code]) ? r.codes[code] : '-';
+        });
+        return row;
+      });
+
+      const sheet2Rows = targetDetails.map(d => ({
+        'Câu số': d.id,
+        'Nội dung câu hỏi': d.question,
+        'Đáp án thí sinh': d.userAnswer,
+        'Đáp án đúng': d.correctAnswer,
+        'Kết quả (Đúng/Sai)': d.isCorrect ? 'Đúng' : 'Sai',
+        'Căn cứ pháp lý': d.basis
+      }));
+
+      try {
+        if (typeof XLSX !== 'undefined') {
+          const wb = XLSX.utils.book_new();
+          const ws1 = XLSX.utils.json_to_sheet(sheet1Rows);
+          const ws2 = XLSX.utils.json_to_sheet(sheet2Rows);
+          XLSX.utils.book_append_sheet(wb, ws1, 'Tong_hop_ket_qua');
+          XLSX.utils.book_append_sheet(wb, ws2, 'Chi_tiet_lan_thi_moi_nhat');
+          const stamp = new Date().toISOString().slice(0, 10);
+          XLSX.writeFile(wb, `Ket_qua_thi_BLHS_2026_${stamp}.xlsx`);
+          showToast('Đã xuất file Excel (.xlsx) thành công.', 'success');
+          return;
+        }
+      } catch (err) {
+        console.warn('SheetJS export fallback:', err);
+      }
+
+      // Fallback CSV UTF-8 BOM nếu offline
+      const csvLines = [];
+      const headers = ['STT', 'Họ và tên', 'Ngày sinh', 'Lớp', 'Số câu đúng', 'Tổng số câu', 'Điểm (hệ 10)', 'Tỷ lệ (%)', 'Thời gian nộp', ...cHeaders];
+      csvLines.push(headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','));
+      sheet1Rows.forEach(r => {
+        csvLines.push(headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Tong_hop_ket_qua_BLHS_2026.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file CSV (UTF-8 BOM) dự phòng.', 'info');
+    }
+
+    updateHistoryBadge();
+  </script>
+</body>
+</html>
